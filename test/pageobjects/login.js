@@ -1,5 +1,5 @@
 import { $ } from '@wdio/globals'
-import Page from './base.js';
+import BasePage from './base.js';
 
 class LoginPage extends BasePage {
 

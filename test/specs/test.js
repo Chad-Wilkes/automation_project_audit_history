@@ -2,7 +2,6 @@ import { expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.js'
 import ExpectPage from '../pageobjects/expect.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
-//import CaseDataPage from '../pageobjects/casedata.page.js'
 
 describe('My Login application', () => {
     it('should login with valid credentials and navigate to audit history', async () => {
