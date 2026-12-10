@@ -2,27 +2,38 @@ import { expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.js'
 import ExpectPage from '../pageobjects/expect.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
+import AuditHistoryPage from '../pageobjects/audit_history.js'
 
 describe('My Login application', () => {
     it('should login with valid credentials and navigate to audit history', async () => {
-    await LoginPage.open()
-    await LoginPage.login(TEST_USER, TEST_PASS)
-    await browser.pause(3000)
-    await browser.refresh()
-    await browser.pause(3000)
-    await LoginPage.accountSettingsLink.click()
-    await browser.pause(3000)
-    await LoginPage.auditHistoryTab.click()
-    await browser.pause(3000)
-    await expect(ExpectPage.auditHistoryExpect).toBeExisting()
-    await expect(ExpectPage.auditHistoryExpect).toHaveText(
-        expect.stringContaining('Account Audit History'))
+        await LoginPage.open()
+        await LoginPage.login(TEST_USER, TEST_PASS)
+        await browser.pause(3000)
+        await browser.refresh()
+        await LoginPage.accountSettingsLink.click()
+        await LoginPage.auditHistoryTab.click()
+        await expect(ExpectPage.auditHistoryExpect).toBeExisting()
+        await expect(ExpectPage.auditHistoryExpect).toHaveText(
+            expect.stringContaining('Account Audit History'))
     })
 
-    // it('should add check for empty string', async () => {
-    //     await CaseDataPage.addCaseDataType('')
-    //     await browser.pause(2000)
-    //     await expect(CaseDataPage.btnAddCase).toBeDisabled()
-    //     await browser.pause(2000)
-    // })
+    it('has all the expected headers present', async () => {
+        const headers = AuditHistoryPage.expectedHeaders
+        for (let i = 0; i < headers.length; i++) {
+            await expect(AuditHistoryPage.headerCell(headers[i])).toBeDisplayed()
+        }
+    })
+
+    it('opens the PDF viewer and shows the download button', async () => {
+        await AuditHistoryPage.clickPdfViewer()
+        await expect(ExpectPage.pdfDownloadButton).toBeDisplayed()
+        await expect(ExpectPage.pdfDownloadButton).toHaveText(
+            expect.stringContaining('Download PDF'))
+    })
+
+    it('returns to the table view', async () => {
+        await AuditHistoryPage.clickTableTab()
+        await expect(ExpectPage.tableView).toHaveText(
+            expect.stringContaining('Table'))
+    })
 })

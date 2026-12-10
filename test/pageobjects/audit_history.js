@@ -1,22 +1,31 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
+import BasePage from './base.js';
 
-class CaseDataPage extends Page {
+class AuditHistoryPage extends BasePage {
 
-    get inputAddCase () {
-        return $('input[data-testid="case-type-panel-type-input"]');
+    get expectedHeaders () {
+        return ['When', 'Actor', 'Action', 'Object', 'Detail']
     }
 
-    get btnAddCase () {
-        return $('[data-testid="case-type-panel-add-button"]');
+    headerCell (headerName) {
+        return $(`.fui-TableHeaderCell__button=${headerName}`)
     }
 
+    get pdfViewer () {
+        return $('span.fui-Tab__content=PDF')
+    }
 
-    async addCaseDataType (caseDataType) {
-        await this.inputAddCase.setValue(caseDataType);
-        await browser.pause(2000);
-        await this.btnAddCase.click();
+    async clickPdfViewer () {
+        await this.pdfViewer.click()
+    }
+
+    get tableTab () {
+        return $('span.fui-Tab__content=Table')
+    }
+
+    async clickTableTab () {
+        await this.tableTab.click()
     }
 }
 
-export default new CaseDataPage();
+export default new AuditHistoryPage();
