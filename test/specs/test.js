@@ -17,23 +17,30 @@ describe('My Login application', () => {
             expect.stringContaining('Account Audit History'))
     })
 
-    it('has all the expected headers present', async () => {
+    it('should have all the expected headers present', async () => {
         const headers = AuditHistoryPage.expectedHeaders
         for (let i = 0; i < headers.length; i++) {
             await expect(AuditHistoryPage.headerCell(headers[i])).toBeDisplayed()
         }
     })
 
-    it('opens the PDF viewer and shows the download button', async () => {
+    it('should open the PDF viewer and show the download button', async () => {
         await AuditHistoryPage.clickPdfViewer()
         await expect(ExpectPage.pdfDownloadButton).toBeDisplayed()
         await expect(ExpectPage.pdfDownloadButton).toHaveText(
             expect.stringContaining('Download PDF'))
     })
 
-    it('returns to the table view', async () => {
+    it('should return to the table view', async () => {
         await AuditHistoryPage.clickTableTab()
         await expect(ExpectPage.tableView).toHaveText(
             expect.stringContaining('Table'))
+    })
+
+    it('should close the account audit history table', async () => {
+        await AuditHistoryPage.clickCloseAuditHistory()
+        await expect(LoginPage.auditHistoryTab).toBeDisplayed()
+        await expect(LoginPage.auditHistoryTab).toHaveText(
+                expect.stringContaining('Audit History'))
     })
 })

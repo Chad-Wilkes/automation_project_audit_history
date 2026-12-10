@@ -26,6 +26,14 @@ class AuditHistoryPage extends BasePage {
     async clickTableTab () {
         await this.tableTab.click()
     }
+
+    get closeAuditHistory () {
+        return $('[data-testid="audit-history-dialog-close-button"]') 
+    }
+
+    async clickCloseAuditHistory () {
+        await this.closeAuditHistory.click()
+    }
 }
 
 export default new AuditHistoryPage();
